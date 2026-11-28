@@ -17,7 +17,6 @@
 	],
 	"dns": {
 		"hosts": {
-			"geosite:category-ads-all": "0.0.0.0",
 			"domain:googleapis.cn": "googleapis.com",
 			"regexp:^alt[1-8]-mtalk[.]google[.]com$": "mtalk.google.com",
 			"mtalk.google.com": [
@@ -40,7 +39,8 @@
 			"doh.pub": [
 				"1.12.12.12",
 				"120.53.53.53"
-			]
+			],
+			"geosite:category-ads-all": "0.0.0.0"
 		},
 		"servers": [
 			{
