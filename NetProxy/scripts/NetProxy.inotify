@@ -1,5 +1,8 @@
 #!/system/bin/sh
 scripts_dir="$(cd "$(dirname "$0")" && pwd)"
+parent_dir="$(dirname "$scripts_dir")"
+cd "${parent_dir}/log"
+
 . "${scripts_dir}/settings.ini"
 events=$1
 monitor_file=$3
