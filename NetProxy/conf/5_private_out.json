@@ -1,0 +1,16 @@
+{
+	"outbounds": [
+		{
+			"protocol": "vless",
+			"tag": "out#proxy1"
+		},
+		{
+			"protocol": "vless",
+			"tag": "out#proxy2"
+		},
+		{
+			"protocol": "vless",
+			"tag": "out#proxy3"
+		}
+	]
+}

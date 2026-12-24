@@ -22,7 +22,7 @@
 					"quic"
 				],
 				"enabled": true,
-				"routeOnly": true
+				"routeOnly": false
 			}
 		}
 	]

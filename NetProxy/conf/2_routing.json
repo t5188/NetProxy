@@ -1,0 +1,115 @@
+{
+  "burstObservatory": {
+    "subjectSelector":[
+      "out#"
+    ],
+    "pingConfig": {
+      "destination": "https://cp.cloudflare.com/generate_204",
+      "connectivity": "",
+      "interval": "1m",
+      "sampling": 10,
+      "timeout": "3s",
+      "httpMethod": "HEAD"
+    }
+  },
+  "routing": {
+    "balancers":[
+      {
+        "tag": "bal#proxy",
+        "selector":[
+          "out#"
+        ],
+        "fallbackTag": "",
+        "strategy": {
+          "type": "leastPing"
+        }
+      }
+    ],
+    "domainStrategy": "IPIfNonMatch",
+    "rules":[
+      {
+        "type": "field",
+        "port": 53,
+        "outboundTag": "dns-out"
+      },
+      {
+        "type": "field",
+        "domain":[
+          "geosite:category-ads-all"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "domain":[
+          "geosite:gfwlist-cn",
+          "domain:docs.live.net",
+          "domain:dc.services.visualstudio.com",
+          "domain:visualstudio.microsoft.com",
+          "domain:dotnetcli.azureedge.net"
+        ],
+        "balancerTag": "bal#proxy"
+      },
+      {
+        "type": "field",
+        "domain":[
+          "geosite:private",
+          "geosite:adobe",
+          "geosite:amd",
+          "geosite:apple@cn",
+          "geosite:aws",
+          "geosite:logitech",
+          "geosite:nvidia",
+          "domain:skk.moe",
+          "domain:aqi.cn",
+          "domain:waqi.info",
+          "geosite:microsoft",
+          "domain:microsoftcrmportals.com",
+          "domain:powerappsportals.com",
+          "domain:azurefd.us",
+          "domain:ustraveldocs.com",
+          "geosite:category-games@cn",
+          "domain:steamserver.net",
+          "domain:steamcontent.com",
+          "domain:epicgamescdn.com",
+          "domain:datarouter.ol.epicgames.com",
+          "regexp:^.*download[.]epicgames[.]com$",
+          "regexp:^.*epicgames-download.*$",
+          "regexp:^level[0-9][.]blizzard[.]com$",
+          "regexp:^.*blizzard.*cdn.*$",
+          "regexp:^.*cdn.*blizzard.*$",
+          "regexp:^blz.*[.]akamaized[.]net$",
+          "geosite:BILIBILI"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain":[
+          "geosite:geolocation-!cn",
+          "domain:bitcomet.com",
+          "domain:redircdn.com",
+          "domain:23img.com",
+          "domain:66img.cc",
+          "domain:imgly.net"
+        ],
+        "balancerTag": "bal#proxy"
+      },
+      {
+        "type": "field",
+        "domain":[
+          "geosite:cn"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "ip":[
+          "geoip:private",
+          "geoip:cn"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}

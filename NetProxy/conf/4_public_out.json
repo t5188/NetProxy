@@ -1,0 +1,28 @@
+{
+  "outbounds":[
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "firewall":[
+          {
+            "action": "block"
+          }
+        ]
+      },
+      "tag": "block"
+    },
+    {
+      "protocol": "dns",
+      "settings": {
+        "rewriteNetwork": "udp",
+        "rewriteAddress": "1.1.1.1",
+        "rewritePort": 53
+      },
+      "tag": "dns-out"
+    }
+  ]
+}

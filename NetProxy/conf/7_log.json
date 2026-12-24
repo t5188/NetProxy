@@ -1,0 +1,8 @@
+{
+  "log": {
+    "access": "./access.log",
+    "error": "./error.log",
+    "loglevel": "debug",
+    "dnsLog": true
+  }
+}
