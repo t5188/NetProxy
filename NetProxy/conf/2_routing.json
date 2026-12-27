@@ -1,7 +1,7 @@
 {
   "burstObservatory": {
     "subjectSelector":[
-      "out#"
+      "out#proxy"
     ],
     "pingConfig": {
       "destination": "https://cp.cloudflare.com/generate_204",
@@ -17,7 +17,7 @@
       {
         "tag": "bal#proxy",
         "selector":[
-          "out#"
+          "out#proxy"
         ],
         "fallbackTag": "",
         "strategy": {
